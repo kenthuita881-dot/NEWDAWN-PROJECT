@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | New Dawn</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="wrap admin-topbar-inner">
+      <div class="admin-brand">
+        <span>New Dawn</span>
+        <span class="admin-badge">Admin</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin sections" role="tablist" id="admin-nav" hidden>
+        <button class="admin-tab" type="button" role="tab" data-tab="usage" aria-selected="true">Traffic, Users &amp; Logins</button>
+        <button class="admin-tab" type="button" role="tab" data-tab="tracking" aria-selected="false" data-label="Tracking &amp; Testimonies">Tracking &amp; Testimonies</button>
+        <button class="admin-tab" type="button" role="tab" data-tab="counselors" aria-selected="false">Counselors &amp; Bookings</button>
+        <button class="admin-tab" type="button" role="tab" data-tab="meetings" aria-selected="false">Meetings</button>
+        <button class="admin-tab" type="button" role="tab" data-tab="books" aria-selected="false">Books</button>
+        <button class="admin-tab" type="button" role="tab" data-tab="contacts" aria-selected="false">Contact Details</button>
+      </nav>
+
+      <div class="admin-session" id="admin-session-controls" hidden>
+        <span class="admin-sync" id="admin-sync" role="status"></span>
+        <button class="admin-btn-ghost" type="button" id="admin-refresh">Refresh</button>
+        <button class="admin-btn-ghost" type="button" id="admin-logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="wrap">
+      <div class="admin-alert" id="admin-alert" role="status" aria-live="polite"></div>
+
+      <!-- ADMIN LOGIN -->
+      <section class="admin-panel" id="admin-login-panel" style="max-width:440px;margin-inline:auto;">
+        <h1>Admin sign in</h1>
+        <form id="admin-login-form">
+          <label for="admin-username">Username</label>
+          <input type="text" id="admin-username" name="username" autocomplete="username" required>
+
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" name="password" autocomplete="current-password" required>
+
+          <div class="actions">
+            <button class="admin-btn" type="submit">Sign in</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PROTECTED ADMIN WORKSPACE -->
+      <div id="admin-workspace" hidden>
+
+        <!-- TRAFFIC, REGISTERED USERS & LOGINS -->
+        <section class="admin-panel" data-panel="usage">
+          <h2>Traffic, registered users &amp; logins</h2>
+          <div class="stats-grid">
+            <div class="stat-box"><div class="stat-num" id="stat-views">0</div><div class="stat-label">Page views / traffic</div></div>
+            <div class="stat-box"><div class="stat-num" id="stat-registrations">0</div><div class="stat-label">Registered users</div></div>
+            <div class="stat-box"><div class="stat-num" id="stat-logins">0</div><div class="stat-label">Logins</div></div>
+            <div class="stat-box"><div class="stat-num" id="stat-interactions">0</div><div class="stat-label">Interactivity events</div></div>
+            <div class="stat-box"><div class="stat-num" id="stat-trackers">0</div><div class="stat-label">Active trackers</div></div>
+            <div class="stat-box"><div class="stat-num" id="stat-bookings">0</div><div class="stat-label">Active bookings</div></div>
+          </div>
+          <div id="grid-users"></div>
+          <div id="grid-logins"></div>
+          <div id="grid-traffic"></div>
+        </section>
+
+        <!-- TRACKING & TESTIMONIES -->
+        <section class="admin-panel" data-panel="tracking" hidden>
+          <h2>Tracking &amp; testimonies</h2>
+          <p class="note" style="color:#52616b">Everything users enter on the Tracking page appears here. Approve a testimony to publish it on the home page.</p>
+          <div id="grid-testimonies"></div>
+          <div id="grid-trackers"></div>
+          <div id="grid-checkins"></div>
+        </section>
+
+        <!-- COUNSELORS & BOOKINGS -->
+        <section class="admin-panel" data-panel="counselors" hidden>
+          <h2>Add counselor</h2>
+          <form id="add-counselor-form">
+            <div class="form-grid">
+              <div>
+                <label for="c-name">Name</label>
+                <input type="text" id="c-name" name="name" maxlength="120" required>
+              </div>
+              <div>
+                <label for="c-nationality">Nationality</label>
+                <input type="text" id="c-nationality" name="nationality" maxlength="80" required>
+              </div>
+              <div>
+                <label for="c-qualification">Qualification</label>
+                <input type="text" id="c-qualification" name="qualification" maxlength="200" required>
+              </div>
+              <div>
+                <label for="c-certificate">Certificate</label>
+                <input type="text" id="c-certificate" name="certificate" maxlength="200" required>
+              </div>
+              <div>
+                <label for="c-assigned-date">Date assigned</label>
+                <input type="date" id="c-assigned-date" name="assignedDate" required>
+              </div>
+              <div>
+                <label for="c-photo">Picture link (optional)</label>
+                <input type="url" id="c-photo" name="photoUrl" placeholder="https://...">
+              </div>
+              <div>
+                <label for="c-photo-file">Or upload a picture</label>
+                <input type="file" id="c-photo-file" accept="image/*">
+              </div>
+            </div>
+            <div class="actions"><button class="admin-btn" type="submit">Add counselor</button></div>
+          </form>
+
+          <div id="grid-counselors"></div>
+          <div id="grid-bookings"></div>
+        </section>
+
+        <!-- MEETINGS -->
+        <section class="admin-panel" data-panel="meetings" hidden>
+          <h2>Add meeting</h2>
+          <form id="add-meeting-form">
+            <div class="form-grid">
+              <div>
+                <label for="m-title">Title</label>
+                <input type="text" id="m-title" name="title" maxlength="160" required>
+              </div>
+              <div>
+                <label for="m-location">Location</label>
+                <input type="text" id="m-location" name="location" maxlength="200" required>
+              </div>
+              <div>
+                <label for="m-date">Date</label>
+                <input type="date" id="m-date" name="date" required>
+              </div>
+              <div>
+                <label for="m-time">Time</label>
+                <input type="time" id="m-time" name="time" required>
+              </div>
+              <div>
+                <label for="m-photo">Picture link (optional)</label>
+                <input type="url" id="m-photo" name="photoUrl" placeholder="https://...">
+              </div>
+              <div>
+                <label for="m-photo-file">Or upload a picture</label>
+                <input type="file" id="m-photo-file" accept="image/*">
+              </div>
+            </div>
+            <div class="actions"><button class="admin-btn" type="submit">Add meeting</button></div>
+          </form>
+          <div id="grid-meetings"></div>
+        </section>
+
+        <!-- BOOKS -->
+        <section class="admin-panel" data-panel="books" hidden>
+          <h2>Add book</h2>
+          <form id="add-book-form">
+            <div class="form-grid">
+              <div>
+                <label for="b-title">Title</label>
+                <input type="text" id="b-title" name="title" maxlength="200" required>
+              </div>
+              <div>
+                <label for="b-author">Author</label>
+                <input type="text" id="b-author" name="author" maxlength="160" required>
+              </div>
+              <div>
+                <label for="b-link">Link (optional)</label>
+                <input type="url" id="b-link" name="link" placeholder="https://...">
+              </div>
+            </div>
+            <label for="b-summary">Description</label>
+            <textarea id="b-summary" name="summary" rows="3" maxlength="1500" required></textarea>
+            <div class="actions"><button class="admin-btn" type="submit">Add book</button></div>
+          </form>
+          <div id="grid-books"></div>
+        </section>
+
+        <!-- CONTACT DETAILS -->
+        <section class="admin-panel" data-panel="contacts" hidden>
+          <h2>Contact details shown on the website</h2>
+          <p class="note" style="color:#52616b">These appear on the Contact Us page. Leave a box empty to show "to be added".</p>
+          <form id="contacts-form">
+            <div class="form-grid">
+              <div><label for="ct-Email">Email</label><input type="email" id="ct-Email" data-contact="Email" placeholder="hello@example.com"></div>
+              <div><label for="ct-Phone">Phone</label><input type="tel" id="ct-Phone" data-contact="Phone" placeholder="+254 700 000 000"></div>
+              <div><label for="ct-WhatsApp">WhatsApp number</label><input type="tel" id="ct-WhatsApp" data-contact="WhatsApp" placeholder="+254 700 000 000"></div>
+              <div><label for="ct-Instagram">Instagram link</label><input type="text" id="ct-Instagram" data-contact="Instagram" placeholder="https://instagram.com/..."></div>
+              <div><label for="ct-Twitter">Twitter / X link</label><input type="text" id="ct-Twitter" data-contact="Twitter" placeholder="https://x.com/..."></div>
+              <div><label for="ct-Facebook">Facebook link</label><input type="text" id="ct-Facebook" data-contact="Facebook" placeholder="https://facebook.com/..."></div>
+            </div>
+            <div class="actions"><button class="admin-btn" type="submit">Save contact details</button></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

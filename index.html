@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Dawn | Recovery &amp; Support</title>
+  <meta name="description" content="Understand addiction, find support, book counselors, attend meetings, read books, and track recovery.">
+  <meta name="theme-color" content="#14423f">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="#home" data-page="home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 22a12 12 0 0 1 24 0z" fill="#f4b860"/><path d="M2 26h28" stroke="#1d5c58" stroke-width="3" stroke-linecap="round"/><path d="M16 3v4M5.5 8l2.8 2.8M26.5 8l-2.8 2.8" stroke="#e8734a" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>New Dawn</span>
+      </a>
+
+      <!-- Hidden until user logs in -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+
+      <div class="menu" id="menu" hidden>
+        <ul id="main-nav-links" hidden>
+          <li><a href="#home" data-page="home" aria-current="page">Home</a></li>
+          <li><a href="#counselors" data-page="counselors">Counselors</a></li>
+          <li><a href="#meetings" data-page="meetings">Meetings</a></li>
+          <li><a href="#books" data-page="books">Books</a></li>
+          <li><a href="#tracking" data-page="tracking">Tracking &amp; Testimonies</a></li>
+          <li><a href="#contact" data-page="contact">Contact Us</a></li>
+          <li><a href="#about" data-page="about">About Us</a></li>
+        </ul>
+        <div class="auth" id="user-session-bar" hidden>
+          <span class="meta" id="user-greeting"></span>
+          <button class="btn btn-outline btn-sm" type="button" id="user-logout-btn">Log out</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- GATE VIEW: SHOWN BEFORE LOGIN -->
+    <section class="section" id="auth-gate">
+      <div class="wrap">
+        <h1>Welcome to New Dawn</h1>
+        <p class="lead">Please log in or create an account to access counselors, meetings, books, and recovery tracking.</p>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: 1.5rem;">
+          <!-- LOGIN CARD -->
+          <div class="card" id="login">
+            <h2>Login</h2>
+            <form id="login-form" method="post" novalidate>
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" name="email" autocomplete="email" required>
+              <p class="error" id="login-email-error"></p>
+
+              <label for="login-phone">Phone</label>
+              <input type="tel" id="login-phone" name="phone" autocomplete="tel" required>
+              <p class="error" id="login-phone-error"></p>
+
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+              <p class="error" id="login-password-error"></p>
+
+              <div class="actions"><button class="btn" type="submit">Log in</button></div>
+              <p class="result" role="status"></p>
+            </form>
+          </div>
+
+          <!-- REGISTER CARD -->
+          <div class="card" id="register">
+            <h2>Register</h2>
+            <p class="note">New here? Create an account first, then log in.</p>
+            <form id="register-form" method="post" novalidate>
+              <label for="reg-name">Full name</label>
+              <input type="text" id="reg-name" name="name" autocomplete="name" required>
+              <p class="error" id="reg-name-error"></p>
+
+              <label for="reg-email">Email</label>
+              <input type="email" id="reg-email" name="email" autocomplete="email" required>
+              <p class="error" id="reg-email-error"></p>
+
+              <label for="reg-phone">Phone</label>
+              <input type="tel" id="reg-phone" name="phone" autocomplete="tel" required>
+              <p class="error" id="reg-phone-error"></p>
+
+              <label for="reg-birthday">Birthday</label>
+              <input type="date" id="reg-birthday" name="birthday" autocomplete="bday" required>
+              <p class="error" id="reg-birthday-error"></p>
+
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" name="password" autocomplete="new-password" required>
+              <p class="error" id="reg-password-error"></p>
+
+              <label for="reg-confirm">Confirm password</label>
+              <input type="password" id="reg-confirm" name="confirm" autocomplete="new-password" required>
+              <p class="error" id="reg-confirm-error"></p>
+
+              <div class="actions"><button class="btn" type="submit">Register</button></div>
+              <p class="result" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTECTED CONTENT: SHOWN ONLY AFTER USER LOGS IN -->
+    <div id="member-content" hidden>
+      <!-- HOME PAGE VIEW -->
+      <div id="view-home" data-view="home">
+        <section class="hero">
+          <div class="wrap hero-grid">
+            <div>
+              <h1>A new day can begin today</h1>
+              <p class="lead">New Dawn is a calm place to understand addiction, connect with counselors, join meetings, read recovery books, and track your clean days.</p>
+              <p class="actions">
+                <a class="btn" href="#tracking" data-page="tracking">Start counting your days</a>
+                <a class="btn btn-outline" href="#counselors" data-page="counselors">Book a counselor (KES 130 / $1)</a>
+                <a class="btn btn-outline" href="#types" data-scroll="types">Explore addiction types</a>
+              </p>
+            </div>
+            <svg class="hero-art" viewBox="0 0 360 260" role="img" aria-label="A sun rising over green hills" focusable="false">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3b5"/><stop offset="1" stop-color="#f7b77a"/></linearGradient>
+                <linearGradient id="sunfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#e8734a"/></linearGradient>
+              </defs>
+              <rect width="360" height="260" rx="22" fill="url(#sky)"/>
+              <g stroke="#fff6e2" stroke-width="5" stroke-linecap="round" opacity=".85">
+                <path d="M180 40v22M118 62l14 16M242 62l-14 16M78 112l20 8M282 112l-20 8"/>
+              </g>
+              <circle cx="180" cy="168" r="62" fill="url(#sunfill)"/>
+              <path d="M0 180c60-34 120-34 190-8 60 22 120 12 170-14v102H0z" fill="#2f8f83"/>
+              <path d="M0 214c70-30 140-18 210 0 54 14 100 8 150-8v54H0z" fill="#1d5c58"/>
+              <path d="M0 240c80-18 160-10 360-2v22H0z" fill="#14423f"/>
+            </svg>
+          </div>
+        </section>
+
+        <section class="section journey" id="home-journey" aria-labelledby="journey-title">
+          <div class="wrap">
+            <h2 id="journey-title">Your journey at a glance</h2>
+            <div id="home-journey-body"></div>
+          </div>
+        </section>
+
+        <section class="section" id="types">
+          <div class="wrap">
+            <h2>Types of addiction</h2>
+            <p class="note">Addiction can involve a substance or a behaviour. Not every behaviour listed here is a formal medical diagnosis, and only a qualified professional can assess you.</p>
+
+            <h3 class="group">Behavioral addictions</h3>
+            <ul class="grid">
+              <li class="card"><h4>Gambling</h4><p>Betting that is hard to stop, even as money, trust and sleep are lost. Chasing losses is a common sign.</p></li>
+              <li class="card"><h4>Gaming</h4><p>Playing takes priority over school, work, sleep or people, and cutting back feels very hard.</p></li>
+              <li class="card"><h4>Social media</h4><p>Endless checking and scrolling that crowds out real life and often leaves a person feeling worse.</p></li>
+              <li class="card"><h4>Internet and phone</h4><p>Feeling unable to put the device down or go offline, with restlessness when it is out of reach.</p></li>
+              <li class="card"><h4>Pornography</h4><p>Viewing that feels out of control and begins to affect relationships, focus or self-respect.</p></li>
+              <li class="card"><h4>Sex</h4><p>Repeated sexual urges or behaviour that a person struggles to control despite harm or risk.</p></li>
+              <li class="card"><h4>Shopping</h4><p>Buying to change a mood, followed by guilt, debt or hidden purchases.</p></li>
+              <li class="card"><h4>Food</h4><p>A pull to eat that feels out of control, often tied to stress or emotion. A health professional can help.</p></li>
+              <li class="card"><h4>Work</h4><p>Being unable to switch off, so that rest, health and family keep coming last.</p></li>
+              <li class="card"><h4>Exercise</h4><p>Training that feels compulsory, continuing through injury or illness, with distress when it is missed.</p></li>
+              <li class="card"><h4>Love and relationships</h4><p>Craving the rush of romance or fearing being alone so much that harmful patterns repeat.</p></li>
+            </ul>
+
+            <h3 class="group">Substance addictions</h3>
+            <ul class="grid">
+              <li class="card"><h4>Alcohol</h4><p>Drinking that is hard to limit despite harm. Stopping suddenly after heavy use can be dangerous, so see a doctor first.</p></li>
+              <li class="card"><h4>Nicotine and tobacco</h4><p>Cigarettes, shisha, vapes and chewing tobacco. Very habit-forming, and help with quitting works.</p></li>
+              <li class="card"><h4>Cannabis (bhang)</h4><p>Regular use that affects memory, motivation or mood and is hard to stop.</p></li>
+              <li class="card"><h4>Khat (miraa and muguka)</h4><p>A chewed stimulant leaf that can disturb sleep, appetite, mood and money.</p></li>
+              <li class="card"><h4>Opioids</h4><p>Heroin and some painkillers such as morphine or tramadol. Overdose risk is high, so medical help matters.</p></li>
+              <li class="card"><h4>Cocaine</h4><p>A powerful stimulant with a short high and strong cravings that can strain the heart.</p></li>
+              <li class="card"><h4>Methamphetamine and amphetamines</h4><p>Stimulants, including misused study or diet pills, that can damage sleep, body and mind.</p></li>
+              <li class="card"><h4>Sedatives and sleeping pills</h4><p>Medicines such as benzodiazepines. Never stop them suddenly without medical advice.</p></li>
+              <li class="card"><h4>Inhalants</h4><p>Breathing in glue, fuel or solvents. It can harm the brain and can kill, even on first use.</p></li>
+              <li class="card"><h4>Hallucinogens and club drugs</h4><p>LSD, ecstasy, ketamine and similar. Some are less often addictive but still carry serious risks.</p></li>
+              <li class="card"><h4>Synthetic drugs</h4><p>Lab-made substitutes for other drugs, often of unknown strength and contents.</p></li>
+              <li class="card"><h4>Anabolic steroids</h4><p>Use to build muscle that continues despite effects on mood, heart and hormones.</p></li>
+              <li class="card"><h4>Caffeine</h4><p>Heavy reliance on coffee or energy drinks, with headaches or tiredness when cutting back.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section tint stories" id="stories">
+          <div class="wrap">
+            <div class="section-head">
+              <h2>Stories of hope</h2>
+              <a class="btn btn-outline btn-sm" href="#tracking" data-page="tracking">Share your story</a>
+            </div>
+            <p class="note">Words from people in our community. Every story is reviewed before it is published.</p>
+            <p class="status empty" id="home-testimony-status">No stories published yet. Yours could be the first.</p>
+            <div class="story-wall" id="home-testimony-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COUNSELORS VIEW -->
+      <section class="section" id="view-counselors" data-view="counselors" hidden>
+        <div class="wrap">
+          <h1>Counselors</h1>
+          <p class="lead">Talking to someone trained to listen can help. Session booking fee: <strong>KES 130</strong> or <strong>$1 USD</strong>.</p>
+          <p class="status empty" id="counselor-status">No counselors at the moment.</p>
+          <ul class="grid" id="counselor-list"></ul>
+        </div>
+      </section>
+
+      <!-- DEDICATED MEETINGS PAGE VIEW -->
+      <section class="section" id="view-meetings" data-view="meetings" hidden>
+        <div class="wrap">
+          <h1>Meetings</h1>
+          <p class="lead">Meeting with others can make recovery less lonely.</p>
+          <h2>Upcoming meetings</h2>
+          <p class="status empty" id="meeting-status">Meetings will be listed here soon.</p>
+          <ul class="grid" id="meeting-list"></ul>
+        </div>
+      </section>
+
+      <!-- BOOKS VIEW -->
+      <section class="section" id="view-books" data-view="books" hidden>
+        <div class="wrap">
+          <h1>Books</h1>
+          <p class="lead">Books to learn from and lean on. Prices and availability are set by the seller.</p>
+          <ul class="grid" id="book-list">
+            <li class="card book">
+              <h3>Alcoholics Anonymous (The Big Book)</h3>
+              <p class="author">Alcoholics Anonymous</p>
+              <p>The basic text of the A.A. recovery programme.</p>
+              <p class="actions"><a class="btn btn-sm" href="https://www.aa.org/the-big-book" target="_blank" rel="noopener noreferrer">Read online</a></p>
+            </li>
+            <li class="card book">
+              <h3>Facing Addiction in America</h3>
+              <p class="author">U.S. Office of the Surgeon General</p>
+              <p>A public health report on substances, treatment and recovery.</p>
+              <p class="actions"><a class="btn btn-sm" href="https://www.ncbi.nlm.nih.gov/books/NBK424857/" target="_blank" rel="noopener noreferrer">Read online</a></p>
+            </li>
+            <li class="card book">
+              <h3>This Naked Mind</h3>
+              <p class="author">Annie Grace</p>
+              <p>Questions the beliefs that keep people drinking.</p>
+              <p class="actions"><a class="btn btn-outline btn-sm" href="https://us.amazon.com/This-Naked-Mind-Discover-Happiness/dp/0525537236" target="_blank" rel="noopener noreferrer">Buy on Amazon</a></p>
+            </li>
+            <li class="card book">
+              <h3>In the Realm of Hungry Ghosts</h3>
+              <p class="author">Gabor Maté</p>
+              <p>A doctor's compassionate look at addiction and pain.</p>
+              <p class="actions"><a class="btn btn-outline btn-sm" href="https://www.amazon.com/dp/155643880x" target="_blank" rel="noopener noreferrer">Buy on Amazon</a></p>
+            </li>
+            <li class="card book">
+              <h3>Dopamine Nation</h3>
+              <p class="author">Anna Lembke</p>
+              <p>How constant pleasure-seeking upsets our balance, and what helps.</p>
+              <p class="actions"><a class="btn btn-outline btn-sm" href="https://www.amazon.com/gp/product/152474672X" target="_blank" rel="noopener noreferrer">Buy on Amazon</a></p>
+            </li>
+            <li class="card book">
+              <h3>Never Enough</h3>
+              <p class="author">Judith Grisel</p>
+              <p>A neuroscientist in recovery explains how drugs affect the brain (Kindle edition).</p>
+              <p class="actions"><a class="btn btn-outline btn-sm" href="https://www.amazon.com/Never-Enough-Neuroscience-Experience-Addiction-ebook/dp/B07CR2LTRD" target="_blank" rel="noopener noreferrer">Buy on Amazon</a></p>
+            </li>
+            <li class="card book">
+              <h3>The Biology of Desire</h3>
+              <p class="author">Marc Lewis</p>
+              <p>Argues that addiction is learned and can be unlearned.</p>
+              <p class="actions"><a class="btn btn-outline btn-sm" href="https://www.amazon.com/Biology-Desire-Why-Addiction-Disease/dp/0385682301" target="_blank" rel="noopener noreferrer">Buy on Amazon</a></p>
+            </li>
+            <li class="card book">
+              <h3>Unbroken Brain</h3>
+              <p class="author">Maia Szalavitz</p>
+              <p>Presents addiction as a learning disorder.</p>
+              <p class="actions"><a class="btn btn-outline btn-sm" href="https://us.amazon.com/Unbroken-Brain-Revolutionary-Understanding-Addiction/dp/1250116449" target="_blank" rel="noopener noreferrer">Buy on Amazon</a></p>
+            </li>
+          </ul>
+
+          <h2 class="group">Free materials</h2>
+          <p class="note">These are offered free by their publishers. We link to the original source.</p>
+          <ul class="grid">
+            <li class="card"><h3>Drugs, Brains, and Behavior: The Science of Addiction</h3><p class="author">National Institute on Drug Abuse</p><p class="actions"><a class="btn btn-outline btn-sm" href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction" target="_blank" rel="noopener noreferrer">Read online</a></p></li>
+            <li class="card"><h3>Rethinking Drinking: Alcohol and Your Health</h3><p class="author">U.S. National Institute on Alcohol Abuse and Alcoholism</p><p class="actions"><a class="btn btn-outline btn-sm" href="https://rethinkingdrinking.niaaa.nih.gov/" target="_blank" rel="noopener noreferrer">Get the free booklet</a></p></li>
+            <li class="card"><h3>The Surgeon General's Spotlight on Opioids (PDF)</h3><p class="author">U.S. Department of Health and Human Services</p><p class="actions"><a class="btn btn-outline btn-sm" href="https://www.ncbi.nlm.nih.gov/books/NBK538436/pdf/Bookshelf_NBK538436.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a></p></li>
+            <li class="card"><h3>What Is the Narcotics Anonymous Program?</h3><p class="author">Narcotics Anonymous World Services</p><p class="actions"><a class="btn btn-outline btn-sm" href="https://na.org/?p=772" target="_blank" rel="noopener noreferrer">Read online</a></p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TRACKING & TESTIMONIES VIEW -->
+      <section class="section track" id="view-tracking" data-view="tracking" hidden>
+        <div class="wrap">
+          <h1>Tracking &amp; Testimonies</h1>
+          <p class="lead">Count every day, check in with yourself, and share what is helping. Your tracker is saved to your account.</p>
+
+          <!-- SET UP / EDIT TRACKER -->
+          <div class="panel" id="tracker-setup" hidden>
+            <h2 id="setup-title">Start your count</h2>
+            <form id="counter-form" novalidate>
+              <div class="form-row">
+                <div>
+                  <label for="habit">What are you stepping away from?</label>
+                  <input type="text" id="habit" name="habit" list="habit-options" maxlength="80" placeholder="For example: Alcohol, Gambling, Smoking">
+                  <datalist id="habit-options">
+                    <option value="Alcohol"><option value="Nicotine and tobacco"><option value="Cannabis"><option value="Khat (miraa or muguka)"><option value="Gambling"><option value="Gaming"><option value="Social media"><option value="Pornography"><option value="Opioids"><option value="Other">
+                  </datalist>
+                </div>
+                <div>
+                  <label for="start-date">Recovery start date</label>
+                  <input type="date" id="start-date" name="start-date" required>
+                  <p class="error" id="start-date-error"></p>
+                </div>
+                <div>
+                  <label for="daily-cost">Money you used to spend per day, in KES (optional)</label>
+                  <input type="number" id="daily-cost" name="daily-cost" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0">
+                  <p class="error" id="daily-cost-error"></p>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn" type="submit">Save and start counting</button>
+                <button class="btn btn-outline" type="button" id="cancel-setup" hidden>Cancel</button>
+                <button class="btn btn-outline" type="button" id="stop-tracking" hidden>Stop tracking</button>
+              </div>
+              <p class="result" role="status" id="setup-result"></p>
+            </form>
+          </div>
+
+          <!-- LIVE DASHBOARD -->
+          <div id="tracker-dashboard" hidden>
+            <div class="dash-top">
+              <div class="dial-card">
+                <div id="main-dial"></div>
+                <p class="clock" id="live-clock" aria-hidden="true"></p>
+                <p class="dial-sub" id="dial-sub" aria-live="polite"></p>
+              </div>
+              <div class="stat-tiles" id="stat-tiles"></div>
+            </div>
+
+            <h2 class="group">Milestone road</h2>
+            <ol class="road" id="milestone-road"></ol>
+
+            <div class="dash-grid">
+              <div class="panel" id="checkin-panel">
+                <h2>Daily check-in</h2>
+                <p class="note" id="checkin-state">How are you today?</p>
+                <form id="checkin-form" novalidate>
+                  <fieldset class="moods">
+                    <legend>Mood</legend>
+                    <label class="mood" style="--c:var(--m1)"><input type="radio" name="mood" value="1"><span class="dot"></span><span>Struggling</span></label>
+                    <label class="mood" style="--c:var(--m2)"><input type="radio" name="mood" value="2"><span class="dot"></span><span>Low</span></label>
+                    <label class="mood" style="--c:var(--m3)"><input type="radio" name="mood" value="3"><span class="dot"></span><span>Okay</span></label>
+                    <label class="mood" style="--c:var(--m4)"><input type="radio" name="mood" value="4"><span class="dot"></span><span>Good</span></label>
+                    <label class="mood" style="--c:var(--m5)"><input type="radio" name="mood" value="5"><span class="dot"></span><span>Strong</span></label>
+                  </fieldset>
+                  <p class="error" id="mood-error"></p>
+
+                  <label for="craving">Craving today: <output id="craving-out" for="craving">0</output> out of 10</label>
+                  <input type="range" id="craving" name="craving" min="0" max="10" step="1" value="0">
+
+                  <label for="checkin-note">Note to yourself (optional)</label>
+                  <textarea id="checkin-note" name="note" rows="2" maxlength="500" placeholder="What helped today? What was hard?"></textarea>
+
+                  <div class="actions"><button class="btn" type="submit" id="checkin-save">Save today's check-in</button></div>
+                  <p class="result" role="status" id="checkin-result"></p>
+                </form>
+              </div>
+
+              <div class="panel">
+                <h2>Last 14 days</h2>
+                <div id="chart-mood" class="chart"></div>
+                <div id="chart-craving" class="chart"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Check-in calendar</h2>
+              <p class="note">Each square is a day. The colour shows your mood.</p>
+              <div id="heatmap" class="heatmap"></div>
+              <ul class="legend" id="heat-legend"></ul>
+            </div>
+
+            <p class="actions">
+              <button class="btn btn-outline" type="button" id="edit-tracker">Edit details</button>
+              <button class="btn btn-outline" type="button" id="restart-tracker">Restart from today</button>
+            </p>
+          </div>
+
+          <!-- SHARE A STORY -->
+          <div class="panel group">
+            <h2 id="testimony">Share your story or progress note</h2>
+            <p class="note">Entries are sent to the admin for review. Approved ones appear on the home page.</p>
+            <form id="testimony-form" novalidate>
+              <label for="testimony-name">Name to show (leave blank to use your account name)</label>
+              <input type="text" id="testimony-name" name="name" maxlength="80" placeholder="Or write Anonymous">
+
+              <label for="testimony-type">Type</label>
+              <select id="testimony-type" name="entryType">
+                <option value="testimony">Testimony (my story)</option>
+                <option value="tracking">Tracking note (progress update)</option>
+              </select>
+
+              <label for="testimony-text">Details</label>
+              <textarea id="testimony-text" name="testimony" rows="4" maxlength="3000" required placeholder="Write at least 20 characters..."></textarea>
+              <p class="error" id="testimony-text-error"></p>
+
+              <div class="actions"><button class="btn" type="submit">Submit for review</button></div>
+              <p class="result" role="status"></p>
+            </form>
+          </div>
+
+          <h2 class="group">Published stories</h2>
+          <p class="status empty" id="testimony-status">No stories published yet.</p>
+          <div class="story-wall" id="testimony-list"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT VIEW -->
+      <section class="section" id="view-contact" data-view="contact" hidden>
+        <div class="wrap narrow">
+          <h1>Contact Us</h1>
+          <p class="lead">We would be glad to hear from you.</p>
+          <ul class="contact-list" data-contacts></ul>
+        </div>
+      </section>
+
+      <!-- ABOUT VIEW -->
+      <section class="section" id="view-about" data-view="about" hidden>
+        <div class="wrap narrow">
+          <h1>About Us</h1>
+          <p>New Dawn exists to help people cope with and recover from addiction, with plain information, recovery books, a day counter and space to share your story.</p>
+          <p>In Kenya, NACADA's free helpline is <a href="tel:1192">1192</a>, 24 hours a day. In an emergency, contact your local emergency services.</p>
+          <p>This site offers information and encouragement. It does not replace medical care.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- COUNSELOR BOOKING MODAL (KES 130 / $1 USD) -->
+  <div class="modal-backdrop" id="booking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="modal-card">
+      <h2 id="booking-title">Book Counselor</h2>
+      <p id="booking-counselor-info" class="meta"></p>
+      <div class="fee-box">
+        <strong>Booking Fee:</strong> <strong>KES 130</strong> (Kenyan Shillings) or <strong>$1 USD</strong> (US Dollar).
+      </div>
+      <form id="booking-form" novalidate>
+        <label for="book-client-name">Your full name</label>
+        <input type="text" id="book-client-name" name="clientName" required>
+
+        <label for="book-client-contact">Phone or Email</label>
+        <input type="text" id="book-client-contact" name="clientContact" required>
+
+        <label for="book-currency">Fee currency</label>
+        <select id="book-currency" name="currency">
+          <option value="KES 130">KES 130 (Kenyan Shillings)</option>
+          <option value="$1 USD">$1 USD (US Dollar)</option>
+        </select>
+
+        <label for="book-date">Session date</label>
+        <input type="date" id="book-date" name="sessionDate" required>
+
+        <div class="actions">
+          <button class="btn" type="submit">Confirm Booking</button>
+          <button class="btn btn-outline" type="button" id="close-booking">Cancel</button>
+        </div>
+        <p class="result" id="booking-result" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>New Dawn</strong>: every day can be a new start.</p>
+      <p>In Kenya, NACADA's free helpline is <a href="tel:1192">1192</a>, 24 hours a day. In an emergency, contact your local emergency services.</p>
+      <p>This site offers information and encouragement. It does not replace medical care.</p>
+      <p id="footer-nav-links" hidden><a href="#about" data-page="about">About Us</a> · <a href="#contact" data-page="contact">Contact Us</a></p>
+    </div>
+  </footer>
+</body>
+</html>
